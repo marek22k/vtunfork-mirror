@@ -1,7 +1,7 @@
 /*  
     VTun - Virtual Tunnel over TCP/IP network.
 
-    Copyright (C) 1998-2008  Maxim Krasnyansky <max_mk@yahoo.com>
+    Copyright (C) 1998-2016  Maxim Krasnyansky <max_mk@yahoo.com>
 
     VTun has been derived from VPPP package by Maxim Krasnyansky. 
 
@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: lock.c,v 1.6.2.2 2008/01/07 22:35:50 mtbishop Exp $
+ * $Id: lock.c,v 1.6.2.3 2016/10/01 21:27:51 mtbishop Exp $
  */ 
 
 #include "config.h"
