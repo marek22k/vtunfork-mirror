@@ -118,7 +118,7 @@ if test "$LZO" = "yes"; then
    AC_MSG_RESULT()
    AC_CHECKING( for LZO Library and Header files ... )
    AC_SEARCH_HEADERS(lzo1x.h, 
-	$LZO_HDR_DIR /usr/include/lzo /usr/include /usr/local/include,
+	$LZO_HDR_DIR /usr/include/lzo "" /usr/local/include,
         AC_CHECK_LIB(lzo, lzo1x_decompress,
 	    [
 	       LIBS="$LIBS -llzo"
@@ -132,9 +132,19 @@ fi
 
 if test "$SSL" = "yes"; then
    AC_MSG_RESULT()
-   AC_CHECKING( for SSL Library and Header files ... )
-   AC_SEARCH_HEADERS(md5.h blowfish.h,
-	$SSL_HDR_DIR /usr/include/ssl /usr/include/openssl /usr/include /usr/local/include /usr/local/ssl/include,
+   AC_CHECKING( for md5 Library and Header files ... )
+AC_SEARCH_HEADERS(md5.h,
+    $SSL_HDR_DIR /usr/include/openssl "" /usr/include /usr/include/ssl /usr/local/include /usr/local/ssl/include, /usr/include/sys, 
+    ,
+    AC_MSG_ERROR( SSL headers not found. )
+   )
+fi
+
+if test "$SSL" = "yes"; then
+   AC_MSG_RESULT()
+   AC_CHECKING( for blowfish Library and Header files ... )
+   AC_SEARCH_HEADERS(blowfish.h,
+    $BLOWFISH_HDR_DIR /usr/include/ssl /usr/include/openssl /usr/include /usr/local/include /usr/local/ssl/include  /usr/include/crypto,
 	AC_CHECK_LIB(crypto, BF_set_key,
 	    [
 	       LIBS="$LIBS -lcrypto"
@@ -165,6 +175,8 @@ if test "$SOCKS" = "yes"; then
 fi
 
 AC_MSG_RESULT()
+
+AC_CHECK_FUNCS([getpt grantpt unlockpt ptsname])
 
 OS_REL=`uname -r | tr -d '[A-Za-z\-\_\.]'`
 case $host_os in

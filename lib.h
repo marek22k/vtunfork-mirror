@@ -17,7 +17,7 @@
  */
 
 /*
- * lib.h,v 1.2.2.3 2001/06/09 13:10:16 bergolth Exp
+ * lib.h,v 1.2.2.4 2002/04/25 09:19:50 bergolth Exp
  */ 
 #ifndef _VTUN_LIB_H
 #define _VTUN_LIB_H
@@ -61,6 +61,9 @@ static inline void io_cancel(void)
 {
 	__io_canceled = 1;
 }
+
+/* signal safe syslog function */
+void vtun_syslog (int priority, char *format, ...);
 
 /* Read exactly len bytes (Signal safe)*/
 static inline int read_n(int fd, char *buf, int len)
