@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: server.c,v 1.3 2000/04/12 23:21:37 maxk Exp $
+ * $Id: server.c,v 1.4 2000/05/03 16:16:42 maxk Exp $
  */ 
 
 #include "config.h"
@@ -160,7 +160,7 @@ void server(int sock)
      sigaction(SIGCHLD,&sa,NULL);
      sigaction(SIGPIPE,&sa,NULL);
 
-     syslog(LOG_INFO,"VTUN server ver %s (%s)", VER,
+     syslog(LOG_INFO,"VTUN server ver %s (%s)", VTUN_VER,
 		vtun.svr_type == VTUN_INETD ? "inetd" : "stand" );
 
      switch( vtun.svr_type ){

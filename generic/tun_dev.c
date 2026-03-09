@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: tun_dev.c,v 1.1.1.1 2000/03/28 17:19:56 maxk Exp $
+ * $Id: tun_dev.c,v 1.2 2000/05/02 20:01:48 maxk Exp $
  */ 
 
 #include "config.h"
@@ -60,7 +60,7 @@ int tun_alloc(char *dev)
 /* Read/write frames from TUN device */
 int tun_write(int fd, char *buf, int len)
 {
-    return write_n(fd, buf, len);
+    return write(fd, buf, len);
 }
 
 int tun_read(int fd, char *buf, int len)

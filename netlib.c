@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: netlib.c,v 1.4 2000/04/05 03:03:29 maxk Exp $
+ * $Id: netlib.c,v 1.6 2000/05/13 23:55:57 maxk Exp $
  */ 
 
 #include "config.h"
@@ -197,6 +197,8 @@ int udp_session(struct vtun_host *host, time_t timeout)
      /* Close TCP socket and replace with UDP socket */	
      close(host->rmt_fd); 
      host->rmt_fd = s;	
+
+     syslog(LOG_INFO,"UDP connection initialized");
      return s;
 }
 

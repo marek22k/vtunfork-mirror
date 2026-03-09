@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: auth.c,v 1.1.1.2 2000/03/28 17:19:37 maxk Exp $
+ * $Id: auth.c,v 1.2 2000/05/03 16:16:42 maxk Exp $
  */ 
 
 /*
@@ -280,7 +280,7 @@ struct vtun_host * auth_server(int fd)
 
         set_title("authentication");
 
-	print_p(fd,"VTUN server ver %s\n",VER);
+	print_p(fd,"VTUN server ver %s\n",VTUN_VER);
 
 	stage = ST_HOST;
 

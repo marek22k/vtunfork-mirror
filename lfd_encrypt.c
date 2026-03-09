@@ -18,7 +18,7 @@
  */
 
 /*
- * $Id: lfd_encrypt.c,v 1.1.1.2 2000/03/28 17:18:37 maxk Exp $
+ * $Id: lfd_encrypt.c,v 1.2 2000/05/13 23:55:57 maxk Exp $
  */ 
 
 /*
@@ -57,7 +57,7 @@ int alloc_encrypt(struct vtun_host *host)
 
    BF_set_key(&key, ENC_KEY_SIZE, MD5(host->passwd,strlen(host->passwd),NULL));
 
-   syslog(LOG_INFO, "Encryption initialized.");
+   syslog(LOG_INFO, "BlowFish encryption initialized");
    return 0;
 }
 

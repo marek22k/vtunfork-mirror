@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: tap_dev.c,v 1.1.1.1 2000/03/28 17:19:56 maxk Exp $
+ * $Id: tap_dev.c,v 1.2 2000/05/02 20:01:48 maxk Exp $
  */ 
 
 #include "config.h"
@@ -60,7 +60,7 @@ int tap_alloc(char *dev)
 /* Write frames to TAP device */
 int tap_write(int fd, char *buf, int len)
 {
-    return write_n(fd, buf, len);
+    return write(fd, buf, len);
 }
 
 /* Read frames from TAP device */
