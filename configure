@@ -2437,7 +2437,7 @@ esac
 echo "$ac_t""" 1>&6
 
 
-REL=`echo '' | tr -d '$: \-' | sed 's/^[A-Za-z]*//' | sed 's/\_/\./'`
+REL=`echo 'REL-2_6' | tr -d '$: \-' | sed 's/^[A-Za-z]*//' | sed 's/\_/\./'`
 
 
 cat >> confdefs.h <<EOF

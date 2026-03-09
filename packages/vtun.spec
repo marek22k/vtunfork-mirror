@@ -1,6 +1,6 @@
 %define name	vtun
-%define version	2.5.4
-%define release	1
+%define version	2.6
+%define release	1.1
 
 #this part NEEDS to be expanded
 %define IsSuSE	%( [ -f /etc/SuSE-release ] && echo 1 || echo 0 )
@@ -38,19 +38,21 @@ Obsoletes: 	vppp
 BuildRequires:  autoconf
 BuildRequires:  automake
 
-%{!?NO_USE_LZO:Buildrequires: 	lzo-devel}
-%{!?_without_ssl:BuildRequires:	openssl-devel }
 BuildRequires: 	bison
 BuildRequires: 	flex
 BuildRequires: 	autoconf
 BuildRequires: 	automake
 
 # Caldera has funny zlib
-%if %( rpm -q OpenLinux >/dev/null 2>/dev/null && echo 0 || echo 1 )
-BuildRequires:	zlib-devel
-%else
-BuildRequires:	libz-devel
-%endif
+# Mandrake has unpredictable devel package names that just make no
+#  sense and force me to have this outrageously hideous and
+#  non-line-breakable statement.
+
+BuildRequires:	%((rpm -q OpenLinux >/dev/null 2>/dev/null && echo libz-devel %{!?_without_ssl:openssl-devel} %{!?NO_USE_LZO:lzo-devel}) || (rpm -q mandrake-release >/dev/null 2>/dev/null && echo zlib1-devel %{!?_without_ssl:libopenssl0-devel} %{!?NO_USE_LZO: liblzo1-devel}) || echo zlib-devel %{!?_without_ssl:openssl-devel} %{!?NO_USE_LZO: lzo-devel})
+
+# Yes, there is a better way to do all this, but I do not feel like
+# porting the dis/tro and massively layered macro tech in here.  That
+# can stay in my .rpmmacros, thanks.
 
 %description
 VTun provides the method for creating Virtual Tunnels over TCP/IP
@@ -155,6 +157,12 @@ fi
 %endif
 
 %changelog
+* Sun Mar 23 2003 Bishop Clark (LC957) <bishop@platypus.bc.ca> 2.6-1.1
+- alter packaging to accomodate MDKs non-standard devel pkg names
+
+* Tue Mar 18 2003 Bishop Clark (LC957) <bishop@platypus.bc.ca> 2.6-1
+- new release
+
 * Sat Aug 17 2002 Bishop Clark (LC957) <bishop@platypus.bc.ca> 2.5-5
 - fix GROUP for amanda's genhdlist and Michael Van Donselaar
 
