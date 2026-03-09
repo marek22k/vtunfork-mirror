@@ -17,7 +17,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: lfd_lzo.c,v 1.1.1.2 2000/03/28 17:19:34 maxk Exp $
  */ 
 
 #include "config.h"

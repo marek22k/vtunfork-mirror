@@ -15,7 +15,7 @@
 #   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 #   GNU General Public License for more details.
 #
-#   Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+#   $Id: Makefile.in,v 1.2 2000/04/05 02:39:54 maxk Exp $
 #  
 CC = @CC@
 CFLAGS = @CFLAGS@ @CPPFLAGS@
@@ -25,7 +25,7 @@ YACC = @YACC@
 YACCFLAGS = -d
 
 LEX = @LEX@
-LEXFLAGS = 
+LEXFLAGS = -t 
 
 INSTALL = @INSTALL@
 
@@ -64,7 +64,7 @@ cfg_file.tab.o: cfg_file.y cfg_kwords.h config.h
 	$(CC) $(CFLAGS) $(DEFS) -c cfg_file.tab.c
 
 cfg_file.lex.o: cfg_file.l cfg_kwords.h config.h
-	$(LEX) $(LEXFLAGS) -ocfg_file.lex.c cfg_file.l
+	$(LEX) $(LEXFLAGS) cfg_file.l > cfg_file.lex.c 
 	$(CC) $(CFLAGS) $(DEFS) -c cfg_file.lex.c
 
 depend:

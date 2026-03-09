@@ -17,7 +17,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: lock.c,v 1.1.1.1 2000/03/28 17:19:44 maxk Exp $
  */ 
 
 #include "config.h"
@@ -49,7 +49,7 @@ int create_lock(char * file)
   /* Create temp file */
   sprintf(tmp_file, "%s_%d_tmp\n", file, pid);
   if( (fd = open(tmp_file, O_WRONLY|O_CREAT|O_TRUNC, 0644)) < 0 ){
-     syslog(LOG_ERR, "Can't create temp file %s", file);
+     syslog(LOG_ERR, "Can't create temp lock file %s", file);
      return -1;
   }
 

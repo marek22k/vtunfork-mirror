@@ -17,14 +17,14 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: vtun.h,v 1.2 2000/04/06 16:07:21 maxk Exp $
  */ 
 #ifndef _VTUN_H
 #define _VTUN_H
 
 #include "llist.h"
 
-#define VER "2.1b3 03/08/2000"
+#define VER "2.1b4 04/06/2000"
 
 /* Default VTUN port */
 #define VTUN_PORT 5000
@@ -131,8 +131,6 @@ extern llist host_list;
 #define VTUN_STAT	0x1000
 
 /* Constants and flags for VTun protocol */
-#define VTUN_MAX_HOST_LEN   8
-
 #define VTUN_FRAME_SIZE     2048
 #define VTUN_FRAME_OVERHEAD 100
 #define VTUN_FSIZE_MASK 0x0fff

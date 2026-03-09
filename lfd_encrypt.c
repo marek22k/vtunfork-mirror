@@ -18,7 +18,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: lfd_encrypt.c,v 1.1.1.2 2000/03/28 17:18:37 maxk Exp $
  */ 
 
 /*

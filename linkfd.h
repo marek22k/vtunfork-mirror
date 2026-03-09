@@ -17,7 +17,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: linkfd.h,v 1.1.1.2 2000/03/28 17:18:35 maxk Exp $
  */ 
 #ifndef _LINKFD_H
 #define _LINKFD_H

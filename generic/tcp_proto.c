@@ -17,7 +17,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: tcp_proto.c,v 1.2 2000/04/05 02:39:54 maxk Exp $
  */ 
 
 #include "config.h"
@@ -95,7 +95,7 @@ int tcp_read(int fd, char *buf)
      register int err;     
 
      /* Read frame size */
-     if( (err = read_n(fd, &len, sizeof(short)) ) < 0)
+     if( (err = read_n(fd, (char *)&len, sizeof(short)) ) < 0)
 	return err;
 
      len = ntohs(len);

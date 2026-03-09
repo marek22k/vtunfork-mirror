@@ -1,4 +1,12 @@
+dnl
+dnl VTun - Virtual Tunnel over TCP/IP network.
+dnl Copyright (C) 1998-2000  Maxim Krasnyansky <max_mk@yahoo.com>
+dnl
+dnl $Id: configure.in,v 1.2 2000/03/29 02:30:56 maxk Exp $
+dnl
 dnl Process this file with autoconf to produce a configure script.
+dnl
+
 AC_INIT(lib.c)
 AC_CONFIG_HEADER(config.h)
 
@@ -128,6 +136,9 @@ AC_MSG_RESULT()
 case $host_os in
 	*solaris*)
 	     OS_DIR="svr4"
+	     ;;
+	*freebsd4*)
+	     OS_DIR="freebsd"
 	     ;;
 	*)
 	     OS_DIR="generic"

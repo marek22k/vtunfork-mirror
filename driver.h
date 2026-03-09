@@ -17,7 +17,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: driver.h,v 1.1.1.1 2000/03/28 17:19:45 maxk Exp $
  */ 
 #ifndef _DRIVER_H
 #define _DRIVER_H

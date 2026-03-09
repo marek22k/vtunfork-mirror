@@ -17,7 +17,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: client.c,v 1.2 2000/04/04 15:09:59 maxk Exp $
  */ 
 
 #include "config.h"
@@ -82,7 +82,7 @@ void client(struct vtun_host *host)
 	   break;
 
 	/* Set local address */
-	local_addr(&my_addr, host);
+	local_addr(&my_addr, host, 0);
 
 	/* We have to create socket again every time
 	 * we want to connect, since STREAM sockets 

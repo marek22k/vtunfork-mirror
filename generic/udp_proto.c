@@ -17,7 +17,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: udp_proto.c,v 1.2 2000/04/03 23:30:46 maxk Exp $
  */ 
 
 #include "config.h"
@@ -79,8 +79,12 @@ int udp_write(int fd, char *buf, int len)
      while(1) {
         register int err;
 	err = writev(fd, iv, cnt); 
-	if( err < 0 && ( errno == EAGAIN || errno == EINTR ) )
-	   continue;
+	if( err < 0 ){
+	   if( errno == EAGAIN || errno == EINTR )
+	      continue;
+	   if( errno == ENOBUFS )
+	      return 0;
+	}
 	/* Even if we wrote only part of the frame
          * we can't use second write since it will produce 
          * another UDP frame */  

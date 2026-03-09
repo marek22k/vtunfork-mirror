@@ -17,7 +17,7 @@
  */
 
 /*
- * Version: 2.1b3 03/08/2000 Maxim Krasnyansky <max_mk@yahoo.com>
+ * $Id: auth.c,v 1.1.1.2 2000/03/28 17:19:37 maxk Exp $
  */ 
 
 /*
@@ -274,8 +274,8 @@ struct vtun_host * auth_server(int fd)
 {
         char chal_req[VTUN_CHAL_SIZE], chal_res[VTUN_CHAL_SIZE];	
 	char buf[VTUN_MESG_SIZE], *str1, *str2;
-	char host[VTUN_MAX_HOST_LEN + 1];
         struct vtun_host *h = NULL;
+	char *host = NULL;
 	int  stage;
 
         set_title("authentication");
@@ -293,11 +293,10 @@ struct vtun_host * auth_server(int fd)
 	   if( !(str2=strtok(NULL," :")) )
 	      break;
 
-	   switch(stage){
+	   switch( stage ){
 	     case ST_HOST:
 	        if( !strcmp(str1,"HOST") ){
-		   strncpy(host,str2,sizeof(host));
-		   host[sizeof(host)-1]='\0';
+		   host = strdup(str2);
 
 		   gen_chal(chal_req);
 		   print_p(fd,"OK CHAL: %s\n", cl2cs(chal_req));
@@ -334,6 +333,9 @@ struct vtun_host * auth_server(int fd)
 	   break;
 	}
 
+	if( host )
+	   free(host);
+
 	if( !h )
 	   print_p(fd,"ERR\n");	
 
@@ -343,14 +345,14 @@ struct vtun_host * auth_server(int fd)
 /* Authentication (Client side) */
 int auth_client(int fd, struct vtun_host *host)
 {
-	int stage, success=0 ;
 	char buf[VTUN_MESG_SIZE], chal[VTUN_CHAL_SIZE];
+	int stage, success=0 ;
 	
 	stage = ST_INIT;
 
 	while( readn_t(fd, buf, VTUN_MESG_SIZE, VTUN_TIMEOUT) > 0 ){
 	   buf[sizeof(buf)-1]='\0';
-	   switch(stage){
+	   switch( stage ){
 		case ST_INIT:
 	    	   if( !strncmp(buf,"VTUN",4) ){
 		      stage = ST_HOST;
