@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: lock.c,v 1.1.1.1 2000/03/28 17:19:44 maxk Exp $
+ * lock.c,v 1.1.1.1 2000/03/28 17:19:44 maxk Exp
  */ 
 
 #include "config.h"

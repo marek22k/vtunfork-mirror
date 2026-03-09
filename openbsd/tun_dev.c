@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: tun_dev.c,v 1.3 2000/05/25 12:50:23 maxk Exp $
+ * tun_dev.c,v 1.3.2.1 2000/11/20 08:15:53 maxk Exp
  */ 
 
 #include "config.h"
@@ -42,7 +42,7 @@
  * Allocate TUN device, returns opened fd. 
  * Stores dev name in the first arg(must be large enough).
  */  
-int tun_alloc(char *dev)
+int tun_open(char *dev)
 {
     char tunname[14];
     int i, fd = -1;
@@ -61,6 +61,11 @@ int tun_alloc(char *dev)
        }
     }
     return fd;
+}
+
+int tun_close(int fd, char *dev)
+{
+    return close(fd);
 }
 
 /* Read/write frames from TUN device */

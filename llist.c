@@ -18,7 +18,7 @@
  */
 
 /*
- * $Id: llist.c,v 1.1.1.2 2000/03/28 17:19:34 maxk Exp $
+ * llist.c,v 1.1.1.2 2000/03/28 17:19:34 maxk Exp
  */ 
 
 #include <stdlib.h>

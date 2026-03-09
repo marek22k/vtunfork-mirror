@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: vtun_socks.h,v 1.1.1.1 2000/03/28 17:19:47 maxk Exp $
+ * vtun_socks.h,v 1.1.1.1 2000/03/28 17:19:47 maxk Exp
  */ 
 
 #ifndef _VTUN_SOCKS_H

@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: auth.h,v 1.1.1.2 2000/03/28 17:19:39 maxk Exp $
+ * auth.h,v 1.1.1.2 2000/03/28 17:19:39 maxk Exp
  */ 
 
 #define VTUN_CHAL_SIZE	 16	

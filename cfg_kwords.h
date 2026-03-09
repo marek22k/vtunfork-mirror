@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: cfg_kwords.h,v 1.1.1.1 2000/03/28 17:19:48 maxk Exp $
+ * cfg_kwords.h,v 1.1.1.1.2.3 2001/12/29 17:01:01 bergolth Exp
  */ 
 
 extern int lineno;
@@ -53,8 +53,10 @@ struct kword cfg_keyword[] = {
    { "ifcfg", 	 K_IFCFG },
    { "firewall", K_FWALL }, 
    { "route", 	 K_ROUTE }, 
+   { "ip", 	 K_IPROUTE }, 
    { "keepalive",K_KALIVE }, 
    { "stat",	 K_STAT }, 
+   { "syslog",   K_SYSLOG },
    { NULL , 0 }
 };
 
@@ -77,5 +79,6 @@ struct kword cfg_param[] = {
    { "kill",	 VTUN_MULTI_KILL },
    { "inetd",	 VTUN_INETD },
    { "stand",	 VTUN_STAND_ALONE },
+   { "keep",     VTUN_PERSIST_KEEPIF },
    { NULL , 0 }
 };

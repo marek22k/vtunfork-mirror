@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: lock.h,v 1.1.1.1 2000/03/28 17:19:44 maxk Exp $
+ * lock.h,v 1.1.1.1 2000/03/28 17:19:44 maxk Exp
  */ 
 #ifndef _VTUN_LOCK_H
 #define _VTUN_LOCK_H

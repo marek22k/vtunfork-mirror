@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: vtun.h,v 1.7 2000/05/30 20:40:02 maxk Exp $
+ * vtun.h,v 1.7.2.6 2001/12/29 17:01:01 bergolth Exp
  */ 
 #ifndef _VTUN_H
 #define _VTUN_H
@@ -89,6 +89,7 @@ struct vtun_host {
    llist down;
 
    int  flags;
+   int  timeout;
    int  spd_in;
    int  spd_out;
    int  zlevel;
@@ -96,8 +97,15 @@ struct vtun_host {
    int  rmt_fd;
    int  loc_fd;
 
+   /* Persist mode */
+   int  persist;
+
    /* Multiple connections */
    int  multi;
+
+   /* Keep Alive */
+   int ka_interval;
+   int ka_failure;
 
    /* Source address */
    struct vtun_addr src_addr;
@@ -130,6 +138,7 @@ extern llist host_list;
 #define VTUN_CLNT_MASK  0xf000
 
 #define VTUN_STAT	0x1000
+#define VTUN_PERSIST    0x2000
 
 /* Constants and flags for VTun protocol */
 #define VTUN_FRAME_SIZE     2048
@@ -149,10 +158,18 @@ extern llist host_list;
 #define VTUN_MULTI_ALLOW	1  /* yes */
 #define VTUN_MULTI_KILL		2
 
+/* keep interface in persistant mode */
+#define VTUN_PERSIST_KEEPIF     2
+
+/* Values for the signal flag */
+
+#define VTUN_SIG_TERM 1
+#define VTUN_SIG_HUP  2
+
 /* Global options */
 struct vtun_opts {
-   int persist;
-   int timeout;
+   int  timeout;
+   int  persist;
 
    char *cfg_file;
 
@@ -161,10 +178,12 @@ struct vtun_opts {
    char *ifcfg;		 /* Command to configure net devices */
    char *route;		 /* Command to configure routing */
    char *fwall; 	 /* Command to configure FireWall */
+   char *iproute;	 /* iproute command */
 
    char *svr_name;       /* Server's host name */
    int  svr_port;	 /* Server's port */
    int  svr_type;	 /* Server mode */
+   int  syslog; 	 /* Facility to log messages to syslog under */
 };
 #define VTUN_STAND_ALONE	0 
 #define VTUN_INETD		1	
