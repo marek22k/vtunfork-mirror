@@ -17,7 +17,7 @@
  */
 
 /*
- * tun_dev.c,v 1.4 2006/12/11 10:45:35 mtbishop Exp
+ * $Id: tun_dev.c,v 1.4 2006/12/11 10:45:35 mtbishop Exp $
  */ 
 
 #include "config.h"
