@@ -1,19 +1,21 @@
+# vtun.spec,v 1.24.2.2 2006/12/11 14:09:34 mtbishop Exp
+
 # By default, builds without socks-support.
 # To build with socks-support, issue:
-#   rpm --define "USE_SOCKS yes" ...
+#   rpm --define "_with_socks yes" ...
 
 # By default, builds with LZO support (available for any RPM system)
 # To disable LZO, issue:
-#   rpm --define "NO_USE_LZO yes" ...
+#   rpm --define "_without_lzo yes" ...
 
 # define variables here for older RPM versions.
 %define name	vtun
-%define version	2.9.91
+%define version	3.0.0
 %define release	1
 
 # expansion of the previous part.
 # get the distro mark (eg rh70)
-%define	_dis	%(case `rpm -qf /etc/issue 2>/dev/null` in (redhat-*) echo rh;; (mandrake-*) echo mdk ;; (fedora-*) echo fc ;; (openlinux-*) echo ol ;; (whitebox-*) echo wb ;; (SuSE-*) echo suse ;; esac)
+%define	_dis	%(case `rpm -qf /etc/issue 2>/dev/null` in (redhat-*) echo rh;; (mandrake-*) echo mdk ;; (fedora-*) echo fc ;; (openlinux-*) echo ol ;; (whitebox-*) echo wb ;; (xos-*) echo xos ;;(SuSE-*) echo suse ;; esac)
 %define _tro	%(rpm -qf --qf "%%{version}" /etc/issue | sed 's/\\.//g' )
 
 %define	rc_dir_suse	/etc/init.d
@@ -23,7 +25,8 @@
 # now apply the components
 # If anyone can find system that strangers understand, that still
 # enables one SRPM to build for 17 distros, I'm open to suggestions.
-%define	_requires	%{expand:%%{?_requires_%{_dis}%{_tro}:%%_requires_%{_dis}%{_tro}}%%{!?_requires_%{_dis}%{_tro}:%%{?_requires_%{_dis}:%%_requires_%{_dis}}%%{!?_requires_%{_dis}:%{_requires}}}}
+%define	_requires	%{expand:%%{?_requires_%{_dis}%{_tro}:%%_requires_%{_dis}%{_tro}}%%{!?_requires_%{_dis}%{_tro}:%%{?_requires_%{_dis}:%%_requires_%{_dis}}%%{!?_requires_%{_dis}:%{_requires_}}}}
+%define	_buildreq	%{expand:%%{?_buildreq_%{_dis}%{_tro}:%%_buildreq_%{_dis}%{_tro}}%%{!?_buildreq_%{_dis}%{_tro}:%%{?_buildreq_%{_dis}:%%_buildreq_%{_dis}}%%{!?_buildreq_%{_dis}:%{_buildreq_}}}}
 %define	rc_dir	%{expand:%%{?rc_dir_%{_dis}%{_tro}:%%rc_dir_%{_dis}%{_tro}}%%{!?rc_dir_%{_dis}%{_tro}:%%{?rc_dir_%{_dis}:%%rc_dir_%{_dis}}%%{!?rc_dir_%{_dis}:/etc/rc.d/init.d}}}
 %define	lock_dir	%{expand:%%{?lock_dir_%{_dis}%{_tro}:%%lock_dir_%{_dis}%{_tro}}%%{!?lock_dir_%{_dis}%{_tro}:%%{?lock_dir_%{_dis}:%%lock_dir_%{_dis}}%%{!?lock_dir_%{_dis}:/var/lock/vtund}}}
 %define	log_dir	%{expand:%%{?log_dir_%{_dis}%{_tro}:%%log_dir_%{_dis}%{_tro}}%%{!?log_dir_%{_dis}%{_tro}:%%{?log_dir_%{_dis}:%%log_dir_%{_dis}}%%{!?log_dir_%{_dis}:/var/log/vtund}}}
@@ -31,7 +34,7 @@
 Name: 		%{name}
 Version: 	%{version}
 Release: 	%{release}
-Copyright: 	GPL
+License: 	GPL
 Group: 		System Environment/Daemons
 Url: 		http://vtun.sourceforge.net/
 Source: 	http://vtun.sourceforge.net/%{name}-%{version}.tar.gz
@@ -42,23 +45,35 @@ Packager: 	Bishop Clark (LC957) <bishop@platypus.bc.ca>
 BuildRoot: 	%{?_tmppath:%{_tmppath}}%{!?_tmppath:%{tmpdir}}/%{name}-%{version}-root-%(id -u -n)
 Obsoletes: 	vppp
 BuildRequires:  autoconf
-BuildRequires:  automake
-
 BuildRequires: 	bison
 BuildRequires: 	flex
 BuildRequires: 	autoconf
 BuildRequires: 	automake
 
+# must specify like so to get the right package for gcc (eg ecgs)
+BuildRequires:  %{_bindir}/gcc
+
 # please check the FAQ for this question, and mail Bishop if there is
 # no FAQ entry.
-%define	_requires	tun libz-devel %{!?_without_ssl:openssl-devel} %{!?NO_USE_LZO: lzo-devel}}}}
+%define	_buildreq_	zlib-devel %{!?_without_ssl:openssl-devel >= 0.9.7} %{!?_without_lzo: lzo-devel}
+%define	_requires_	tun
 
 # Caldera has funny zlib
-%define	_requires_ol	tun libz-devel %{!?_without_ssl:openssl-devel} %{!?NO_USE_LZO:lzo-devel}
+%define	_buildreq_ol	libz-devel %{!?_without_ssl:openssl-devel >= 0.9.7} %{!?_without_lzo:lzo-devel}
 # Mandrake has unpredictable devel package names
-%define	_requires_mdk	tun zlib1-devel %{!?_without_ssl:libopenssl0-devel} %{!?NO_USE_LZO: liblzo1-devel}
+%define	_buildreq_mdk	zlib1-devel %{!?_without_ssl:libopenssl0-devel >= 0.9.7} %{!?_without_lzo: liblzo1-devel}
+
+# normally, NOT depending on the tun package encourages other apps to
+# clobber the modules.conf file. In this case, the reverse is true,
+# since FCx actually includes all the necessary entries.  So no tun.
+# We avoid a %null value by stating one redundantly.
+%define	_requires_fc	zlib
+%define	_buildreq_fc	zlib-devel %{!?_without_ssl:openssl-devel} %{!?_without_lzo: lzo-devel}
+%define	_requires_rhel4	%_requires_fc
+%define	_buildreq_rhel4	%_buildreq_fc
 
 Requires:	%{_requires}
+BuildRequires:	%{_buildreq}
 
 %description
 VTun provides a method for creating Virtual Tunnels over TCP/IP
@@ -71,8 +86,10 @@ network tasks like VPN, Mobile IP, Shaped Internet access, IP address
 saving, etc.  It is completely a user space implementation and does
 not require modification to any kernel parts.
 
-This package is built with%{!?USE_SOCKS:out} SOCKS-support.
-%{?NO_USE_LZO:This package is built without LZO support.}
+This package is built with%{!?_with_socks:out} SOCKS-support.
+%{?_without_lzo:This package is built without LZO support.}
+%{?_without_ssl:This package is built without OpenSSL support.  The VTun}
+%{?_without_ssl:Development Team does not support a no-SSL configuration.}
 
 %description -l pl
 VTun umo¿liwia tworzenie Wirtualnych Tunelu poprzez sieci TCP/IP wraz
@@ -82,16 +99,16 @@ protoko³ów szeregowych.
 
 
 %prep
-
-%setup -n %{name}
+%setup -n %{name}-%{version}
 %{__aclocal}
 %{__autoconf}
 %configure				   \
             --prefix=%{_exec_prefix} 	   \
 	    --sysconfdir=/etc 		   \
 	    --localstatedir=%{_var}	   \
-%{?NO_USE_LZO: --disable-lzo} \
-%{?USE_SOCKS: --enable-socks}
+%{?_without_ssl: --disable-ssl} \
+%{?_without_lzo: --disable-lzo} \
+%{?_with_socks: --enable-socks}
 
 %build
 %if "%_dis" == "suse"
@@ -166,7 +183,25 @@ sbin/insserv etc/init.d/vtund
 /var/adm/fillup-templates/rc.config.vtund
 %endif
 
+#date +"%a %b %d %Y"
 %changelog
+* Mon Dec 11 2006 Bishop Clark (LC957) <bishop@platypus.bc.ca>	3.0.0-1
+- new code drop
+- s/Copyright/License/, deprecated parameter.
+
+* Wed Feb 23 2005 Bishop Clark (LC957) <bishop@platypus.bc.ca>	2.9.91-4
+- added XOS macros.
+- s/rhas4/rhel4/ in hopes, although I haven't seen it yet.
+
+* Thu Oct 07 2004 Bishop Clark (LC957) <bishop@platypus.bc.ca>	2.9.91-3
+- macros support --with/out conditional command line
+- premliminary support for RHAS4 (FC2)
+- AES requires Openssl 097 or higher.
+
+* Wed Sep 14 2004 Bishop Clark (LC957) <bishop@platypus.bc.ca>	2.9.91-2
+- no change from 1.0.2, just bumping the package number to force a
+  rebuild.
+
 * Fri Aug 27 2004 Bishop Clark (LC957) <bishop@platypus.bc.ca> 2.9.91-1
 - xinetd prototype file
 - Nickolai 'kolya' Zeldovich's mlockall() patch

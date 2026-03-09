@@ -17,8 +17,9 @@
  */
 
 /*
- * main.c,v 1.1.1.2.2.7 2002/04/25 09:19:50 bergolth Exp
+ * main.c,v 1.1.1.2.2.8.2.4 2006/11/16 04:03:41 mtbishop Exp
  */ 
+
 #include "config.h"
 
 #include <stdio.h>
@@ -71,7 +72,8 @@ int main(int argc, char *argv[], char *env[])
      vtun.iproute = strdup("/sbin/ip");	
 
      vtun.svr_name = NULL;
-     vtun.svr_port = -1;
+     vtun.svr_addr = NULL;
+     vtun.bind_addr.port = -1;
      vtun.svr_type = -1;
      vtun.syslog   = LOG_DAEMON;
 
@@ -87,7 +89,7 @@ int main(int argc, char *argv[], char *env[])
      /* Start logging to syslog and stderr */
      openlog("vtund", LOG_PID | LOG_NDELAY | LOG_PERROR, LOG_DAEMON);
 
-     while( (opt=getopt(argc,argv,"misf:P:t:np")) != EOF ){
+     while( (opt=getopt(argc,argv,"misf:P:L:t:np")) != EOF ){
 	switch(opt){
 	    case 'm':
 	        if (mlockall(MCL_CURRENT | MCL_FUTURE) < 0) {
@@ -100,8 +102,11 @@ int main(int argc, char *argv[], char *env[])
 	    case 's':
 		svr = 1;
 		break;
+	    case 'L':
+		vtun.svr_addr = strdup(optarg);
+		break;
 	    case 'P':
-		vtun.svr_port = atoi(optarg);
+		vtun.bind_addr.port = atoi(optarg);
 		break;
 	    case 'f':
 		vtun.cfg_file = strdup(optarg);
@@ -147,8 +152,8 @@ int main(int argc, char *argv[], char *env[])
       * Now fill uninitialized fields of the options structure
       * with default values. 
       */ 
-     if(vtun.svr_port == -1)
-	vtun.svr_port = VTUN_PORT;
+     if(vtun.bind_addr.port == -1)
+	vtun.bind_addr.port = VTUN_PORT;
      if(vtun.persist == -1)
 	vtun.persist = 0;
      if(vtun.timeout == -1)
@@ -231,8 +236,9 @@ void usage(void)
      printf("VTun ver %s\n", VTUN_VER);
      printf("Usage: \n");
      printf("  Server:\n");
-     printf("\tvtund <-s> [-f file] [-P port]\n");
+     printf("\tvtund <-s> [-f file] [-P port] [-L local address]\n");
      printf("  Client:\n");
-     printf("\tvtund [-f file] [-P port] [-L local address] "
-	    "[-p] [-m] [-t timeout] <host> <server adress>\n");
+     /* I don't think these work. I'm disabling the suggestion - bish 20050601*/
+     printf("\tvtund [-f file] " /* [-P port] [-L local address] */
+	    "[-p] [-m] [-t timeout] <host profile> <server address>\n");
 }

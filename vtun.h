@@ -17,8 +17,9 @@
  */
 
 /*
- * vtun.h,v 1.7.2.6 2001/12/29 17:01:01 bergolth Exp
+ * vtun.h,v 1.7.2.6.2.6 2006/11/16 04:04:17 mtbishop Exp
  */ 
+
 #ifndef _VTUN_H
 #define _VTUN_H
 
@@ -201,7 +202,8 @@ struct vtun_opts {
    char *iproute;	 /* iproute command */
 
    char *svr_name;       /* Server's host name */
-   int  svr_port;	 /* Server's port */
+   char *svr_addr;       /* Server's address (string) */
+   struct vtun_addr bind_addr;	 /* Server should listen on this address */
    int  svr_type;	 /* Server mode */
    int  syslog; 	 /* Facility to log messages to syslog under */
 };

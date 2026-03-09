@@ -17,7 +17,7 @@
  */
 
 /*
- * cfg_kwords.h,v 1.1.1.1.2.3 2001/12/29 17:01:01 bergolth Exp
+ * cfg_kwords.h,v 1.1.1.1.2.3.2.8 2006/11/16 04:02:45 mtbishop Exp
  */ 
 
 extern int lineno;
@@ -36,11 +36,13 @@ struct kword cfg_keyword[] = {
    { "srcaddr",  K_SRCADDR }, 
    { "addr",  	 K_ADDR }, 
    { "iface",  	 K_IFACE }, 
+   { "bindaddr", K_BINDADDR },
    { "persist",	 K_PERSIST }, 
    { "multi",	 K_MULTI }, 
    { "iface",    K_IFACE }, 
    { "timeout",	 K_TIMEOUT }, 
    { "passwd",   K_PASSWD }, 
+   { "password", K_PASSWD }, 
    { "program",  K_PROG }, 
    { "speed",    K_SPEED }, 
    { "compress", K_COMPRESS }, 
@@ -76,7 +78,7 @@ struct kword cfg_param[] = {
    { "lzo",      VTUN_LZO }, 
    { "zlib",     VTUN_ZLIB }, 
    { "wait",	 1 },
-   { "kill",	 VTUN_MULTI_KILL },
+   { "killold",	 VTUN_MULTI_KILL },
    { "inetd",	 VTUN_INETD },
    { "stand",	 VTUN_STAND_ALONE },
    { "keep",     VTUN_PERSIST_KEEPIF },
