@@ -187,7 +187,7 @@ int yywrap(void)
 int find_keyword(struct kword *kw, char *str)
 {
     while( kw->str ){
-	if( !strncmp(str,kw->str,4) )
+	if( !strncmp(str,kw->str,20) )
 	   return kw->type;
 	kw++;
     }

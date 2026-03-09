@@ -23,16 +23,21 @@
 #define _LINKFD_H
 
 /* Priority of the process in the link_fd function */
-#define LINKFD_PRIO -19
-
+/* Never set the priority to -19 without stating a good reason.
+ *#define LINKFD_PRIO -19
+ * Since the likely intent was just to give vtun an edge,
+ * -1 will do nicely.
+ */
+#define LINKFD_PRIO -1
 /* Frame alloc/free */
-#define LINKFD_FRAME_RESERV 8
+#define LINKFD_FRAME_RESERV 128
+#define LINKFD_FRAME_APPEND 64
 
 static inline void * lfd_alloc(size_t size)
 {
      register char * buf;
 
-     size += LINKFD_FRAME_RESERV;
+     size += LINKFD_FRAME_RESERV + LINKFD_FRAME_APPEND;
 
      if( !(buf = malloc(size)) )
         return NULL;
