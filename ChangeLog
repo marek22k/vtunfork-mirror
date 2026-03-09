@@ -1,8 +1,18 @@
 
-Future (2.7):
-	SigINT should be heeded (Michael Tokarov)
-	support for connecting ssl to non-ssl vtuns (sslauth option) <arturcz@hell.pl>
-	Use /dev/random in non-ssl gen_chal  (if possible) <arturcz@hell.pl>
+3.0.0-pre1:
+	Implementation of Nickolai 'kolya' Zeldovich's mlockall() patch	(bc)
+	Some cleanup with respect to SSL on Apple (dpf)
+	Added upper time bound to packet-based resync to reduce resync
+	delay (dpf)
+	Added xinetd prototype file for vtund
+	
+3.0.0-pre0:
+        (Dale Fountain)
+	Added multiple cipher support.
+	Added multiple cipher modes support.
+	Added support for different sized keys.
+	Re-sync ciphers when using non-ECB modes over a UDP connection.
+	Fixed Bug#908824 (persist=keep not re-applying routes)
 
 ver 2.6:
 	No changes;  just renumber.
