@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: linkfd.c,v 1.3 2000/05/02 20:01:48 maxk Exp $
+ * $Id: linkfd.c,v 1.4 2000/05/25 12:50:23 maxk Exp $
  */
 
 #include "config.h"
@@ -340,7 +340,7 @@ int linkfd(struct vtun_host *host)
 	lfd_add_mod(&lfd_shaper);
 
      if(lfd_alloc_mod(host))
-	return -1;
+	return 0;
 
      memset(&sa, 0, sizeof(sa));
      sa.sa_handler=sig_term;

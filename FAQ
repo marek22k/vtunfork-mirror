@@ -21,9 +21,11 @@ YES.
 1.5 Where can I download VTun package ?
 You can download complete VTun package from the following web sites:
 Primary:
-  http://vtun.netpedia.net
+  http://vtun.sourceforge.net
 Mirrors:
   http://vtun.saol.com
+  http://vtun.speedway.net
+  http://vtun.euronet.be
 
 1.6 Can I establish VTun tunnel with Windows machine ?
 Unfortunately there is no VTun client for Windows yet.
@@ -40,19 +42,20 @@ It doesn't support PPTP, L2TP, IPsec.
 VTun was developed on Linux and then ported to several other OS:
    Linux (any glibc based distribution)
    Solaris
-   FreeBSD and other BSD clones.
+   FreeBSD, OpenBSD, NetBSD and other BSD clones.
 
 1.10 Does VTun server support multiple clients ?
-Sure. Number of clients is limited only by the capabilities of your
-machine.
+Sure. Number of the clients is limited only by the capabilities of 
+your machine.
 
 1.11 How many tunnels can VTun handle ?
-VTun doesn't have any limit on number of tunnels.
+Number of the tunnels is limited only by the capabilities of your
+machine.
 
 1.12 What do I need to run VTun ?
 You should install and configure VTun package and read documentation.
 Usually you'll need: 
-   Universal TUN/TAP device driver (http://vtun.netpedia.net/tun)
+   Universal TUN/TAP device driver (http://vtun.sourceforge.net/tun)
    PPP driver and pppd.
 
 1.13 What hardware do I need to run VTun ?
@@ -72,7 +75,7 @@ Real life examples:
 1.14 VTun supports many tunnel types, which type should I use ?
 Well, it is not very easy to answer this question in the FAQ.
 Please read documentation which comes with VTun package and visit 
-VTun web site http://vtun.netpedia.net
+VTun web site http://vtun.sourceforge.net
 
 1.15 Where can I find configuration recommendations and examples ?
 VTun package contains several config file samples.
@@ -118,14 +121,16 @@ You can send them to /dev/null.
 1.22 Where can I get more information about VTun ?
 VTun package contains: 
    Manual page for vtund.
+   Manual page for configuration file.
    Fully documented config file.
    Several README files.
 
 2. Error Messages
 2.1 Why do I see no vtund log and error messages ?
-On several Unices, FreeBSD for example, syslog doesn't log message with INFO priority, 
-by default. 
-You should add "*.info;" to the line with /var/log/messages in /etc/syslog.conf.
+On several Unices, FreeBSD for example, syslog doesn't log message 
+with INFO priority, by default. 
+You should add "*.info;" to the line with /var/log/messages in 
+/etc/syslog.conf.
 
 2.2 Why do I get "Input/output error" pppd error message ?
 This usually means that vtund on other side has dropped connection,
@@ -147,7 +152,7 @@ Just add "nomagic" option to ppp command.
 This error means that Universal TUN/TAP driver module is not loaded
 or you do not have correct /dev/tunXX or /dev/tapXX device nodes.
 Make sure you have installed and configured Universal TUN/TAP device
-driver (http://vtun.netpedia.net/tun)
+driver (http://vtun.sourceforge.net/tun)
 
 2.7 Why do I get "LZO compression is not supported" error message ?
 This error means that LZO compression is not compiled in.

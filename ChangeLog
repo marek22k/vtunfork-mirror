@@ -1,3 +1,12 @@
+ver 2.3:
+	 Fixed incorrect error handling in UDP and TCP drivers. Makefile 
+	 improvements. RPM package fixes. Persist mode fixes. Fixed a 
+	 couple of memory and file descriptor leaks. Correct closing of 
+	 Solaris TUN device.
+	 Added man page for the configuration file. Documentation update. 
+	 Team members list update. 
+	 Upgrade is strongly recommended.
+
 ver 2.2:
 	 Added support for new OpenBSD tun driver. Fixes for generic tun 
 	 driver support. Configure extensions and fixes. Small cleanups. 
@@ -171,5 +180,3 @@ ver 1.1: A lot of enhancements and bug fixes. Traffic shaper functionality
 	 added. 
 
 ver 1.0: First revision. Just basic functionality implemented. 
-
-

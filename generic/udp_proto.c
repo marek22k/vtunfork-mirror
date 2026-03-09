@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: udp_proto.c,v 1.3 2000/04/12 23:20:43 maxk Exp $
+ * $Id: udp_proto.c,v 1.5 2000/05/25 12:50:23 maxk Exp $
  */ 
 
 #include "config.h"
@@ -56,11 +56,12 @@
 #include "vtun.h"
 #include "lib.h"
 
-/* Functions to read/write TCP and UDP frames. */
+/* Functions to read/write UDP frames. */
 int udp_write(int fd, char *buf, int len)
 {
      unsigned short nlen, cnt; 
      struct iovec iv[2];
+     register int wlen;
 
      nlen = htons(len); 
      len  = len & VTUN_FSIZE_MASK;
@@ -77,9 +78,7 @@ int udp_write(int fd, char *buf, int len)
      }
 
      while( 1 ){
-        register int err;
-	err = writev(fd, iv, cnt); 
-	if( err < 0 ){
+	if( (wlen = writev(fd, iv, cnt)) < 0 ){ 
 	   if( errno == EAGAIN || errno == EINTR )
 	      continue;
 	   if( errno == ENOBUFS )
@@ -88,15 +87,15 @@ int udp_write(int fd, char *buf, int len)
 	/* Even if we wrote only part of the frame
          * we can't use second write since it will produce 
          * another UDP frame */  
-        return err;
+        return wlen;
      }
 }
 
 int udp_read(int fd, char *buf)
 {
      unsigned short hdr, flen;
-     unsigned int rlen;
      struct iovec iv[2];
+     register int rlen;
 
      /* Read frame */
      iv[0].iov_len  = sizeof(short);
@@ -109,7 +108,7 @@ int udp_read(int fd, char *buf)
 	   if( errno == EAGAIN || errno == EINTR )
 	      continue;
 	   else
-     	      return -1;
+     	      return rlen;
 	}
         hdr = ntohs(hdr);
         flen = hdr & VTUN_FSIZE_MASK;
