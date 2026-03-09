@@ -1,4 +1,4 @@
-# $Id: vtun.spec,v 1.24.2.3 2007/06/06 08:48:19 mtbishop Exp $
+# $Id: vtun.spec,v 1.24.2.8 2008/01/22 09:37:51 mtbishop Exp $
 
 # By default, builds without socks-support.
 # To build with socks-support, issue:
@@ -14,12 +14,12 @@
 
 # define variables here for older RPM versions.
 %define name	vtun
-%define version	3.0.1
+%define version	3.0.2
 %define release	1
 
 # expansion of the previous part.
 # get the distro mark (eg rh70)
-%define	_dis	%(case `rpm -qf /etc/issue 2>/dev/null` in (redhat-*) echo rh;; (mandrake-*) echo mdk ;; (fedora-*) echo fc ;; (openlinux-*) echo ol ;; (whitebox-*) echo wb ;; (xos-*) echo xos ;;(SuSE-*) echo suse ;; esac)
+%define	_dis	%(rpm -qf /etc/issue 2>/dev/null|sed 's/-release.*//;s/redhat/rh/;s/mandrake/mdk/;s/fedora/fc/;s/openlinux/ol/;s/whitebox/wb/')
 %define _tro	%(rpm -qf --qf "%%{version}" /etc/issue | sed 's/\\.//g' )
 
 %define	rc_dir_suse	/etc/init.d
@@ -75,6 +75,8 @@ BuildRequires:  %{_bindir}/gcc
 %define	_buildreq_fc	zlib-devel %{!?_without_ssl:openssl-devel} %{?_with_lzo2:lzo2-devel} %{!?_with_lzo2:%{!?_without_lzo: lzo-devel}}
 %define	_requires_rhel	%_requires_fc
 %define	_buildreq_rhel	%_buildreq_fc
+%define	_requires_centos	%_requires_fc
+%define	_buildreq_centos	%_buildreq_fc
 
 # SuSE doesn't permit lzo and lzo2 to be installed simultaneously so
 # we do not need to care so much.
@@ -183,11 +185,10 @@ sbin/insserv etc/init.d/vtund
 %attr(755,root,root) %{_sbindir}/vtund
 %attr(755,root,root) %dir %{log_dir}
 %attr(755,root,root) %dir %{lock_dir}
-%{_mandir}/man8/vtund.8*
+%{_mandir}/man8/vtun*.8*
 %{_mandir}/man5/vtund.conf.5*
 /etc/xinetd.d/vtun
 %if "%_dis" == "suse"
-%{_mandir}/man8/vtun.8*
 %attr(755,root,root) %{_sbindir}/rcvtund
 /var/adm/fillup-templates/rc.config.vtund
 %endif
