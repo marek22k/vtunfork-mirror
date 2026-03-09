@@ -17,7 +17,7 @@
  */
 
 /*
- * $Id: vtun.h,v 1.12.2.3 2008/01/07 22:36:07 mtbishop Exp $
+ * $Id: vtun.h,v 1.12.2.7 2012/07/09 01:01:08 mtbishop Exp $
  */ 
 
 #ifndef _VTUN_H
@@ -107,7 +107,7 @@ struct vtun_host {
 
    /* Keep Alive */
    int ka_interval;
-   int ka_failure;
+   int ka_maxfail;
 
    /* Source address */
    struct vtun_addr src_addr;
@@ -163,6 +163,17 @@ extern llist host_list;
 #define VTUN_STAT	0x1000
 #define VTUN_PERSIST    0x2000
 
+#ifdef ENABLE_NAT_HACK
+/* Flags for the NAT hack with delayed UDP socket connect */
+#define VTUN_NAT_HACK_CLIENT	0x4000
+#define VTUN_NAT_HACK_SERVER	0x8000
+#define VTUN_NAT_HACK_MASK	(VTUN_NAT_HACK_CLIENT | VTUN_NAT_HACK_SERVER)
+
+#define VTUN_USE_NAT_HACK(host)	((host)->flags & VTUN_NAT_HACK_MASK)
+#else
+#define VTUN_USE_NAT_HACK(host)	0
+#endif
+
 /* Constants and flags for VTun protocol */
 #define VTUN_FRAME_SIZE     2048
 #define VTUN_FRAME_OVERHEAD 100
@@ -208,6 +219,7 @@ struct vtun_opts {
    struct vtun_addr bind_addr;	 /* Server should listen on this address */
    int  svr_type;	 /* Server mode */
    int  syslog; 	 /* Facility to log messages to syslog under */
+   int  quiet;		 /* Be quiet about common errors */
 };
 #define VTUN_STAND_ALONE	0 
 #define VTUN_INETD		1	
@@ -219,5 +231,6 @@ void client(struct vtun_host *host);
 int  tunnel(struct vtun_host *host);
 int  read_config(char *file);
 struct vtun_host * find_host(char *host);
+inline void clear_nat_hack_flags(int svr);
 
 #endif
