@@ -17,14 +17,15 @@
  */
 
 /*
- * $Id: vtun.h,v 1.2 2000/04/06 16:07:21 maxk Exp $
+ * $Id: vtun.h,v 1.3 2000/04/12 23:29:50 maxk Exp $
  */ 
 #ifndef _VTUN_H
 #define _VTUN_H
 
 #include "llist.h"
 
-#define VER "2.1b4 04/06/2000"
+/* 2.1b5 04.12.2000 is substituted by 'make_release' */
+#define VER "2.1b5 04.12.2000"
 
 /* Default VTUN port */
 #define VTUN_PORT 5000
